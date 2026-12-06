@@ -1,0 +1,16 @@
+{
+  "name": "Lug'at FR·UZ — fransuz-o'zbek lug'ati",
+  "short_name": "Lug'at FR·UZ",
+  "description": "Fransuz-o'zbek lug'ati, iboralar va grammatika darslari. Muallif: Abdulloh Ibrohimov.",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F5F1",
+  "theme_color": "#1B2A4A",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
