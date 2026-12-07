@@ -90,6 +90,12 @@ td:first-child{font:700 17px 'Space Grotesk',sans-serif;color:var(--acc);white-s
 .toast.on{opacity:1}
 .foot{font-size:13px;color:var(--mute);margin-top:22px}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.exitbg{position:fixed;inset:0;background:rgba(10,20,40,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.exitbg.on{display:flex}
+.exitbox{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+.exitbox h3{margin:0 0 6px;font-size:19px}.exitbox p{margin:0 0 16px;color:var(--mute)}
+.exitbox .btns{display:flex;gap:10px}.exitbox button{flex:1;height:50px;border-radius:14px;font-size:16px;font-weight:600;border:1px solid var(--line);background:var(--card);color:inherit}
+.exitbox button.go{background:var(--navy);color:#fff;border-color:var(--navy)}
 </style>
 </head>
 <body>
@@ -105,6 +111,7 @@ td:first-child{font:700 17px 'Space Grotesk',sans-serif;color:var(--acc);white-s
   <button data-tab="favs"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg>Sevimlilar</button>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
+<div class="exitbg" id="exitbg"><div class="exitbox" role="dialog" aria-modal="true" aria-labelledby="exitT"><h3 id="exitT">Ilovadan chiqasizmi?</h3><p>Chiqish uchun "Chiqish" tugmasini yoki orqaga tugmasini yana bir marta bosing.</p><div class="btns"><button id="exitNo">Qolish</button><button class="go" id="exitYes">Chiqish</button></div></div></div>
 <script>
 // © 2026 Abdulloh Ibrohimov. Fe'l tuslash dvigateli.
 const CJ=(()=>{
@@ -396,6 +403,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.back!=null){const p=stack.pop();if(p){cur=p;p()}else setTab(tab);return}});
 try{speechSynthesis.getVoices()}catch(e){}
 setTab('home');
+// Telefonning "orqaga" tugmasi: avval ilova ichida orqaga, bosh sahifada esa chiqishdan oldin so'raydi
+const exitBg=document.getElementById('exitbg');let leaving=false;
+const guard=()=>{try{history.pushState({lugat:1},'')}catch(e){}};
+function askExit(){exitBg.classList.add('on');document.getElementById('exitNo').focus()}
+function stay(){exitBg.classList.remove('on')}
+function leave(n){leaving=true;exitBg.classList.remove('on');history.go(-n);setTimeout(()=>{leaving=false},1500)}
+document.getElementById('exitNo').onclick=()=>{stay()};
+document.getElementById('exitYes').onclick=()=>{leave(2)};
+exitBg.addEventListener('click',e=>{if(e.target===exitBg)stay()});
+addEventListener('popstate',()=>{if(leaving)return;
+ if(exitBg.classList.contains('on')){leave(1);return}
+ guard();
+ const p=stack.pop();if(p){cur=p;p();return}
+ if(tab!=='home'){setTab('home');return}
+ if(q){q='';replace(home);return}
+ askExit()});
+guard();
 }
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
