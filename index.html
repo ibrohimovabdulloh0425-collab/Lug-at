@@ -111,8 +111,8 @@ td:first-child{font:700 17px 'Space Grotesk',sans-serif;color:var(--acc)}
 .lesson h1{font-size:30px;margin:4px 0 8px}
 .prog{height:6px;border-radius:3px;background:var(--line);flex:1;margin:0 12px}.prog i{display:block;height:6px;border-radius:3px;background:var(--acc)}
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:10}
-.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.nav button{border:0;background:transparent;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--mute)}
+.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav button{border:0;background:transparent;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--mute);white-space:nowrap;padding:0 2px}
 .nav button.on{color:var(--acc);font-weight:600}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1}
@@ -136,6 +136,7 @@ td:first-child{font:700 17px 'Space Grotesk',sans-serif;color:var(--acc)}
   <button data-tab="home"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Lug'at</button>
   <button data-tab="phrases"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Iboralar</button>
   <button data-tab="grammar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Grammatika</button>
+  <button data-tab="pv"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Siz uchun</button>
   <button data-tab="favs"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg>Sevimlilar</button>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
@@ -366,7 +367,6 @@ function home(){const d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,
  const draw=()=>{const r=document.getElementById('res');clr.style.visibility=q?'visible':'hidden';
   if(q.trim()){const s=search(q);r.innerHTML=(s.f.length?`<div class="lbl">Fe'l shakli</div>`+s.f.map(formRow).join(''):'')+(s.w.length?`<div class="lbl">So'zlar (${s.w.length})</div>`+s.w.map(wordRow).join(''):'')+(s.p.length?`<div class="lbl">Iboralar</div>`+s.p.map(phRow).join(''):'')+(s.b.length?`<div class="lbl">Fe'l birikmalari</div>`+s.b.map(fbRow).join(''):'')+(!s.w.length&&!s.p.length&&!s.b.length&&!s.f.length?`<p class="empty">"${esc(q)}" topilmadi. Boshqa so'z bilan urinib ko'ring yoki yo'nalishni almashtiring.</p>`:'');return}
   r.innerHTML=`<button class="hero" data-word="${k.i}"><small>KUN SO'ZI</small><div class="w">${esc(k.fr)}</div><div>[${esc(k.pr)}] · ${esc(k.uz)}</div><div class="ex">${esc(k.exf)} — ${esc(k.exu)}</div></button>
-  <button class="pvt" data-pv="r"><span class="pvf"></span><b>Pour vous · Siz uchun</b><span>Fransiyada o'qish va yashash bo'yicha qo'llanmalar · ${V.length} ta</span></button>
   <div class="grid"><button class="tile" data-tab="phrases"><b>Iboralar</b><span>${new Set(P.map(p=>p.top)).size} mavzu · ${P.length} ibora</span></button><button class="tile" data-tab="grammar"><b>Grammatika</b><span>${G.length} ta dars</span></button><button class="tile" data-fbt="r"><b>Fe'l birikmalari</b><span>penser à, avoir besoin de · ${B.length} ta</span></button><button class="tile" data-cj="r"><b>Tuslash</b><span>${VB.length} ta fe'l · ${MD.length} ta namuna</span></button></div>
   ${recent.length?`<div class="lbl">Oxirgi ko'rilganlar</div>`+recent.slice(0,6).map(i=>wordRow(W[i])).join(''):`<div class="lbl">Boshlash uchun</div>`+W.filter(w=>['bonjour','merci','la maison'].includes(w.fr)).map(wordRow).join('')}
   <p class="foot">Lug'atda ${W.length} ta so'z, ${P.length} ta ibora, ${B.length} ta fe'l birikmasi va ${G.length} ta grammatika darsi bor. 1 320 ta so'z va 410 ta ibora mutaxassis tomonidan tekshirilgan.<br>© 2026 Abdulloh Ibrohimov. Barcha huquqlar himoyalangan.</p>`};
@@ -410,7 +410,7 @@ function modelView(m){const M=MD.find(x=>x.m===m);const vs=M?M.v:[];const own=VB
 let pvL=store.get('pvl')||'both',pvCur=0;
 const PT=(p)=>pvL==='fr'?`<div class="pfr">${esc(p[0])}</div>`:pvL==='uz'?`<div class="pfr">${esc(p[1])}</div>`:`<div class="pboth"><div class="pfr">${esc(p[0])}</div><div class="puz">${esc(p[1])}</div></div>`;
 const PH=(fr,uz)=>`<h3>${pvL==='uz'?uz:pvL==='fr'?fr:fr+' · '+uz}</h3>`;
-function pvHome(){main.innerHTML=`<div class="back"><button class="iconbtn" data-back aria-label="Orqaga">${ico.back}</button></div><h2 class="disp" style="font-size:28px;margin:8px 0 4px">Pour vous</h2><p style="margin:0 0 6px;font-weight:600">Siz uchun</p><p style="margin:0 0 14px;color:var(--mute)">Fransiyaga o'qishga borayotganlar uchun amaliy qo'llanmalar. Har bir qo'llanma fransuz va o'zbek tilida, kerakli so'zlar va tayyor dialog bilan.</p>`+V.map((v,i)=>`<button class="row" data-pvi="${i}"><span class="fr">${esc(v.fr)}<br><small style="font-weight:400;color:var(--mute)">${esc(v.uz)} — ${esc(v.sub)}</small></span><span class="uz">→</span></button>`).join('')+`<div class="note" style="margin-top:14px">Tez orada: viza va Campus France, uy-joy, CAF, prefektura, talaba sifatida ishlash.</div>`}
+function pvHome(){main.innerHTML=`<div class="pvt" style="cursor:default"><span class="pvf"></span><b>Pour vous · Siz uchun</b><span>Fransiyada o'qish va yashash bo'yicha qo'llanmalar · ${V.length} ta</span></div><h2 class="disp" style="font-size:0;margin:0;height:0;overflow:hidden">Pour vous</h2><p style="margin:0 0 14px;color:var(--mute)">Fransiyaga o'qishga borayotganlar uchun amaliy qo'llanmalar. Har bir qo'llanma fransuz va o'zbek tilida, kerakli so'zlar va tayyor dialog bilan.</p>`+V.map((v,i)=>`<button class="row" data-pvi="${i}"><span class="fr">${esc(v.fr)}<br><small style="font-weight:400;color:var(--mute)">${esc(v.uz)} — ${esc(v.sub)}</small></span><span class="uz">→</span></button>`).join('')+`<div class="note" style="margin-top:14px">Tez orada: viza va Campus France, uy-joy, CAF, prefektura, talaba sifatida ishlash.</div>`}
 function pvView(i){pvCur=i;const v=V[i];const done=new Set(store.get('pvc_'+v.id)||[]);
  const wl=v.words.map(x=>{const w=W.find(y=>y.fr.toLowerCase()===x.toLowerCase());return w?`<button class="chip" data-word="${w.i}">${esc(w.fr)} <small>${esc(w.uz.split(/[;,(]/)[0])}</small></button>`:`<span class="chip">${esc(x)}</span>`}).join('');
  main.innerHTML=`<div class="back"><button class="iconbtn" data-back aria-label="Orqaga">${ico.back}</button></div>
@@ -434,7 +434,7 @@ function lesson(j){const l=G[j];main.innerHTML=`<div class="back" style="justify
  <div class="note">${esc(l.tip)}</div>
  <div style="display:flex;gap:10px">${j>0?`<button class="pill" style="flex:1;height:50px" data-lesson="${j-1}" data-swap>← Oldingi</button>`:''}${j<G.length-1?`<button class="pill on" style="flex:1;height:50px" data-lesson="${j+1}" data-swap>Keyingi dars →</button>`:''}</div></div>`}
 function favsView(){main.innerHTML=`<h2 class="disp" style="font-size:28px;margin:8px 0 12px">Sevimlilar</h2>`+(favs.length?favs.map(i=>wordRow(W[i])).join(''):`<p class="empty">Hali sevimli so'z yo'q. So'z sahifasidagi yurakcha tugmasini bosing.</p>`)}
-const tabs={home,phrases:()=>phrases(),grammar,favs:favsView,fb:()=>fbView()};
+const tabs={home,phrases:()=>phrases(),grammar,favs:favsView,fb:()=>fbView(),pv:()=>pvHome()};
 let cur=()=>home();
 function go(fn,push=true){if(push)stack.push(cur);cur=fn;fn();scrollTo(0,0)}
 function replace(fn){cur=fn;fn()}
@@ -448,7 +448,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.cjinf!=null){const f=d.cjinf;go(()=>conjView(f));return}
  if(d.model!=null){const m=d.model;go(()=>modelView(m));return}
  if(d.cj!=null){go(()=>cjHome());return}
- if(d.pv!=null){go(()=>pvHome());return}
+ if(d.pv!=null){setTab('pv');return}
  if(d.pvi!=null){const i=+d.pvi;go(()=>pvView(i));return}
  if(d.pvl!=null){pvL=d.pvl;store.set('pvl',pvL);replace(cur);return}
  if(d.pvc!=null){const v=V[pvCur],k='pvc_'+v.id,j=+d.pvc,L=new Set(store.get(k)||[]);L.has(j)?L.delete(j):L.add(j);store.set(k,[...L]);replace(cur);return}
